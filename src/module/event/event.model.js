@@ -1,11 +1,21 @@
 const mongoose = require('mongoose');
 
 const eventSchema = new mongoose.Schema({
-    eventName: String, required: true,
-    description: String, required: true,
-    time: Number,
-    date: Date,
+    eventName: { type: String, required: true },
+    description: { type: String, required: true },
+    time: { type: Number },
+    date: { type: Number },
+
+    // ✅ Add user field (ref to User model)
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+
 }, { timestamps: true });
- 
-const event = mongoose.model('Event', eventSchema);
-exports.event = event;   
+
+const Event = mongoose.model('Event', eventSchema);
+
+module.exports = Event;
+
